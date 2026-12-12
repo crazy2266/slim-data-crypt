@@ -42,6 +42,8 @@ void sdc_hmac_sha256_init(sdc_hmac_sha256_ctx *ctx, const uint8_t *key, size_t k
 
     sdc_sha256_init(&ctx->inner);
     sdc_sha256_update(&ctx->inner, ctx->ipad, 64);
+
+    sdc_secure_memzero(k, sizeof(k));
 }
 
 void sdc_hmac_sha256_update(sdc_hmac_sha256_ctx *ctx, const uint8_t *data, size_t len) {

@@ -58,6 +58,8 @@ TEST_LIB = $(LIB_A)
 
 all: libs tests
 
+tests: $(TEST_BINS)
+
 # ---- library ----
 
 libs: $(LIB_A) $(LIB_SO)
